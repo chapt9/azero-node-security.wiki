@@ -48,10 +48,14 @@ systemd allows you to specify certain rules for running processes and in our cas
 
 Since you should never apply any configuration that you do not know the workings of i will explain each configuration line below.
 
-`RestrictRealtime=yes` - Prevents the service from enabling realtime scheduling policies, which could be used to fully occupy the system (Denial-of-Service Attack).
+`RestrictRealtime=true` - Prevents the service from enabling realtime scheduling policies, which could be used to fully occupy the system (Denial-of-Service Attack).
 
-`ProtectKernelTunables=yes` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit. Usually, tunable kernel variables should only be written at boot-time, with the sysctl mechanism. Almost no services need to write to these at runtime, and we do not want aleph-node to be able to adjust these either.
+`ProtectKernelTunables=true` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit. Usually, tunable kernel variables should only be written at boot-time, with the sysctl mechanism. Almost no services need to write to these at runtime, and we do not want aleph-node to be able to adjust these either.
 
 offers the ability to manage services under the user's control with a per-user systemd instance, enabling them to start, stop, enable, and disable their own user units.
 
-`ProtectKernelLogs=yes` - Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`.
+`ProtectKernelLogs=true` - Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`.
+
+`ProtectKernelModules=true`- Prohibit the service to load any kernel modules.
+
+`PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system, and thus to create an effective sandbox environment. All files, directories, processes, IPC objects and other resources owned by users/groups not equaling "root" or the unit's own will stay visible from within the unit but appear owned by the "nobody" user and group. If this mode is enabled, all unit processes are run without privileges in the host user namespace.
