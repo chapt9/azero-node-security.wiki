@@ -30,8 +30,6 @@ systemd allows you to specify certain rules for running processes and in our cas
         ProtectKernelModules=yes
         PrivateUsers=yes
         MemoryLimit=54G
-        BlockIODeviceWeight=/home/chapter9 1300M
-        CPUQuota=95%
         ProtectSystem=full
         RestrictSUIDSGID=yes
         LockPersonality=yes
@@ -59,3 +57,7 @@ offers the ability to manage services under the user's control with a per-user s
 `ProtectKernelModules=true`- Prohibit the service to load any kernel modules.
 
 `PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system, and thus to create an effective sandbox environment. All files, directories, processes, IPC objects and other resources owned by users/groups not equaling "root" or the unit's own will stay visible from within the unit but appear owned by the "nobody" user and group. If this mode is enabled, all unit processes are run without privileges in the host user namespace.
+
+`MemoryLimit=54G` - This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. Adjust this setting to your self, this depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes.
+
+
