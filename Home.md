@@ -24,9 +24,7 @@ systemd allows you to specify certain rules for running processes and in our cas
         StartLimitIntervalSec=1
 
         [Service]
-        DevicePolicy=closed
         RestrictRealtime=yes
-        ProtectControlGroups=yes
         ProtectKernelTunables=yes
         ProtectKernelLogs=yes
         ProtectKernelModules=yes
@@ -48,3 +46,12 @@ systemd allows you to specify certain rules for running processes and in our cas
         [Install]
         WantedBy=multi-user.target
 
+Since you should never apply any configuration that you do not know the workings of i will explain each configuration line below.
+
+`RestrictRealtime=yes` - Prevents the service from enabling realtime scheduling policies, which could be used to fully occupy the system (Denial-of-Service Attack).
+
+`ProtectKernelTunables=yes` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit. Usually, tunable kernel variables should only be written at boot-time, with the sysctl mechanism. Almost no services need to write to these at runtime, and we do not want aleph-node to be able to adjust these either.
+
+offers the ability to manage services under the user's control with a per-user systemd instance, enabling them to start, stop, enable, and disable their own user units.
+
+`ProtectKernelLogs=yes` - Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`.
