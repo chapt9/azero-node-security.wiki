@@ -10,7 +10,7 @@ In this guide we will set some basic kernel tunables, configure systemd security
 
 ## systemd parameters
 
-systemd allows you to specify certain rules for running processes and in our case aleph-node binary in particular. We will go through what each parameter  does and how to active those within the Aleph node service unit. During the testnet phase i have experimented with different types of process permissions, this is what i found to be a good initial setup. However, there are a few limitations on what we can control
+systemd allows you to specify certain rules for running processes and in our case aleph-node binary in particular. We will go through what each parameter  does and how to active those within the Aleph node service unit. During the testnet phase i have experimented with different types of process permissions, this is what i found to be a good initial setup without breaking things. 
 
 1. Create you systemd unit file by using your favorite editor or using cat/echo,
 
@@ -48,8 +48,8 @@ systemd allows you to specify certain rules for running processes and in our cas
     RestartSec=1
     User=jb
     ExecStart=/bin/bash /usr/local/bin/aleph-node-start
-    StandardOutput=append:/home/jb/aleph-data/log.txt
-    StandardError=append:/home/jb/aleph-data/error_log.txt
+    StandardOutput=append:/home/chapter9/aleph-data/log.txt
+    StandardError=append:/home/chapter9/aleph-data/error_log.txt
     
     [Install]
     WantedBy=multi-user.target
@@ -57,11 +57,11 @@ systemd allows you to specify certain rules for running processes and in our cas
 ```
 
 
-Since you should never apply any configuration that you do not know the workings of i will explain each configuration line below.
+Since you should never apply any configuration that you do not know the workings of, i will explain the most important configuration lines below. 
 
 `RestrictRealtime=true` - Prevents the service from enabling realtime scheduling policies, which could be used to fully occupy the system (Denial-of-Service Attack).
 
-`ProtectKernelTunables=true` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit. Usually, tunable kernel variables should only be written at boot-time, with the sysctl mechanism. Almost no services need to write to these at runtime, and we do not want aleph-node to be able to adjust these either.
+`ProtectKernelTunables=true` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit.
 
 offers the ability to manage services under the user's control with a per-user systemd instance, enabling them to start, stop, enable, and disable their own user units.
 
@@ -69,11 +69,9 @@ offers the ability to manage services under the user's control with a per-user s
 
 `ProtectKernelModules=true`- Prohibit the service to load any kernel modules. Masks /usr/lib/modules from the application.
 
-`PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system, and thus to create an effective sandbox environment. All files, directories, processes, IPC objects and other resources owned by users/groups not equaling "root" or the unit's own will stay visible from within the unit but appear owned by the "nobody" user and group. If this mode is enabled, all unit processes are run without privileges in the host user namespace.
+`PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system, and thus to create an effective sandbox environment.
 
 `PrivateDevices=yes` - The processes run for the service will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes.
-
-`ProtectClock=yes` - The process is not allow to adjust system clock.
 
 `MemoryLimit=54G` - This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. Adjust this setting to your self, this depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes.
 
@@ -84,8 +82,6 @@ offers the ability to manage services under the user's control with a per-user s
 `NoNewPrivileges=yes` - Ensures that the service process and all its children can never gain new privileges through execve().
 
 `RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` - Only allow certain type of address families to communicate with a socket.
-
-`ProtectHostname=yes` - Prevent services from modifying hostname information.
 
 `LockPersonality=yes` - Prevents the change of the personality settings for this process.
 
