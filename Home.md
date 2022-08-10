@@ -46,7 +46,7 @@ systemd allows you to specify certain rules for running processes and in our cas
     Type=simple
     Restart=always
     RestartSec=1
-    User=jb
+    User=chapter9
     ExecStart=/bin/bash /usr/local/bin/aleph-node-start
     StandardOutput=append:/home/chapter9/aleph-data/log.txt
     StandardError=append:/home/chapter9/aleph-data/error_log.txt
