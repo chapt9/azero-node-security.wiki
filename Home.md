@@ -16,13 +16,14 @@ systemd allows you to specify certain rules for running processes and in our cas
 
         vim /etc/systemd/system/aleph-node-service
 
-2. Specify the different settings to be used for the aleph-node process. You need to replace the location for you aleph-node startup script and the user which you will use to run the process. Observe, a general practice is to not run any services as root unless you have to. Paste the following systemd settings,
-
+2. Specify the different settings to be used for the aleph-node process. You need to replace the location for you aleph-node startup script and the user which you will use to run the process. Observe, a general practice is to not run any services as root unless you have to. Paste the following systemd settings.
+    
+```
     [Unit]
     Description=Aleph Node Service
     After=network.target
     StartLimitIntervalSec=1
-
+    
     [Service]
     DevicePolicy=closed
     RestrictRealtime=yes
@@ -49,9 +50,12 @@ systemd allows you to specify certain rules for running processes and in our cas
     ExecStart=/bin/bash /usr/local/bin/aleph-node-start
     StandardOutput=append:/home/jb/aleph-data/log.txt
     StandardError=append:/home/jb/aleph-data/error_log.txt
-
+    
     [Install]
     WantedBy=multi-user.target
+
+```
+
 
 Since you should never apply any configuration that you do not know the workings of i will explain each configuration line below.
 
