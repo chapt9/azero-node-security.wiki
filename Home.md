@@ -61,31 +61,29 @@ During the testnet phase i have experimented with different types of process lim
 
 Since you should never apply any configuration that you do not know the workings of, i will explain the most important configuration lines below. 
 
-`RestrictRealtime=true` - Prevents the service from enabling realtime scheduling policies, which could be used to fully occupy the system (Denial-of-Service Attack).
+`RestrictRealtime=true` - Prevents the service from enabling realtime scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack).
 
 `ProtectKernelTunables=true` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit.
 
-offers the ability to manage services under the user's control with a per-user systemd instance, enabling them to start, stop, enable, and disable their own user units.
-
 `ProtectKernelLogs=true` - Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`. 
 
-`ProtectKernelModules=true`- Prohibit the service to load any kernel modules. Masks /usr/lib/modules from the application.
+`ProtectKernelModules=true`- Prohibit the service to load Kernel Modules (LKM). This is a mechanism that allows the kernel to load/download additional code to the memory could in worst case be utilized for root-kits.
 
-`PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system, and thus to create an effective sandbox environment.
+`PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system and thus to create an effective sandbox environment.
 
-`PrivateDevices=yes` - The processes run for the service will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes.
+`PrivateDevices=yes` - The process will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes.
 
 `MemoryLimit=54G` - This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. Adjust this setting to your self, this depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes.
 
 `RestrictSUIDSGID=yes` - Any attempts to set the set-user-ID (SUID) or set-group-ID (SGID) bits on files or directories will be denied.
 
-`PrivateTmp=yes` - If used /tmp runs in it's own dedicated space.
+`PrivateTmp=yes` - If used /tmp runs in it's own dedicated space. This prohibits the process from reading sensivite tmp data of other processes.
 
 `NoNewPrivileges=yes` - Ensures that the service process and all its children can never gain new privileges through execve().
 
-`RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` - Only allow certain type of address families to communicate with a socket.
+`RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` - Only allow certain type of address families to communicate with a socket, i.e we disable the possibility run "exotic" protocols.
 
-`LockPersonality=yes` - Prevents the change of the personality settings for this process.
+`LockPersonality=yes` - Prevents the change of the personality settings for the process. The change of personality can enable you, for instance, to emulate 32bit in a 64bit environment i.e. you can run legacy software which opens up an array of vulnerabilities.
 
 
 
