@@ -85,8 +85,18 @@ With the help of IP-Tables we will create firewall which allows only a limited a
 
 For the sake of simplicity we will utilize the UFW application. UFW creates a decent initial rule set and allows to create rules in an intuitive manner.
 
-1. Install the package with `sudo apt -y install ufw`
-2. The firewall should not be active after installation, but just to make sure we do not lock our self out from the server run `ufw disable && ufw status`.
+1. Install the package with 
+
+```
+sudo apt -y install ufw
+```
+
+2. The firewall should not be active after installation, but just to make sure we do not lock our self out from the server run 
+
+```
+ufw disable && ufw status
+```
+
 3. Set the firewall to default deny with,
 
 ```
