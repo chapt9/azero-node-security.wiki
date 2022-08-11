@@ -86,7 +86,7 @@ With the help of IP-Tables we will create firewall which allows only a limited a
 For the sake of simplicity we will utilize the UFW application. UFW creates a decent initial rule set and allows to create rules in an intuitive manner.
 
 1. Install the package with `sudo apt -y install ufw`
-2. The firewall should not be active after installation, but just to make sure we do not lock our self out from the server run `ufw disable`.
+2. The firewall should not be active after installation, but just to make sure we do not lock our self out from the server run `ufw disable && ufw status`.
 3. Set the firewall to default deny with,
 
 ```
@@ -95,4 +95,28 @@ sudo ufw default deny outgoing
 sudo ufw default deny incoming
 ```
 
-The firewall will only accept the aleph-node incoming p2p port 30333 as well as SSH from a specific IP.
+4. At this stage we only allow a bare minimum for the server to operate,
+
+|**Rule**| **Description**|
+|-----------|------------|
+| `ufw allow proto tcp from 123.123.123.123 port 22` | Allow SSH which communicates over TCP from a specific IP. You can also allow SSH from any IP, however, it's a standard practice to use so called "jump servers". |
+| `ufw allow 30333/tcp` | Allow incoming TCP connections to aleph-node p2p port 30333.|
+| `ufw allow out 30333/tcp` | Allow outgoing TCP connections from aleph-node p2p port 30333.|
+| `ufw limit ssh comment 'Rate limit for SSH server` | We set a rate limit on the number of connections/time-period the SSH will allow.|
+| `ufw allow out 53/udp` | Allow communication with DNS servers. Communicates over UDP except zone transfers and DNSSEC which uses TCP.|
+| `ufw allow out 80/tcp` | Allow outgoing TCP connections for HTTP. This is mainly for fetching security updates via packet manager.|
+| `ufw allow out 443/tcp` | Allow outgoing TCP connections for HTTPS. This is mainly used for fetching security updates via packet manager and GIT.|
+| `ufw allow out 123/udp`| Allow outgoing UDP connections for NTP/Time synchronization.|
+
+A complete easy-to-copy rule-set would then be (note: replace 123.123.123.123 with your own IP from where you will use SSH. Use the IPv4 address from [https://whatismyipaddress.com/](https://whatismyipaddress.com/) if you want to SSH from the location you are situated currently.),
+
+```
+sudo ufw allow proto tcp from 123.123.123.123 port 22
+sudo ufw allow 30333/tcp
+sudo ufw allow out 30333/tcp
+sudo ufw limit ssh comment 'Rate limit for SSH server'
+sudo ufw allow out 53/udp
+sudo ufw allow out 80/tcp
+sudo ufw allow out 443/tcp
+sudo ufw allow out 123/udp
+```
