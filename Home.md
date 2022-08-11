@@ -33,7 +33,7 @@ During the testnet phase i have experimented with different types of process lim
     ProtectKernelTunables=yes
     ProtectKernelLogs=yes
     ProtectKernelModules=yes
-    RestrictNamespaces=true
+    RestrictNamespaces=yes
     PrivateUsers=yes
     PrivateDevices=yes
     ProtectClock=yes
@@ -63,11 +63,11 @@ Since you should never apply any configuration that you do not know the workings
 
 |**Unit option**| **Description**|
 |-----------|------------|
-| `RestrictRealtime=true` | Prevents the service from enabling realtime scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack).|
-|`ProtectKernelTunables=true` | Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit.|
-|`ProtectKernelLogs=true` | Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`.|
-|`ProtectKernelModules=true` | Prohibit the service to load Kernel Modules (LKM). This is a mechanism that prohibits the system to load/download additional code to the memory could in worst case be utilized for root-kits.|
-|`PrivateUsers=true` | Securely detach the user and group databases used by the unit from the rest of the system and thus to create an effective sandbox environment.|
+| `RestrictRealtime=yes` | Prevents the service from enabling realtime scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack).|
+|`ProtectKernelTunables=yes` | Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit.|
+|`ProtectKernelLogs=yes` | Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`.|
+|`ProtectKernelModules=yes` | Prohibit the service to load Kernel Modules (LKM). This is a mechanism that prohibits the system to load/download additional code to the memory could in worst case be utilized for root-kits.|
+|`PrivateUsers=yes` | Securely detach the user and group databases used by the unit from the rest of the system and thus to create an effective sandbox environment.|
 |`PrivateDevices=yes` | The process will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes.|
 |`MemoryLimit=54G` | This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. This depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes.|
 |`RestrictSUIDSGID=yes` | Any attempts to set the set-user-ID (SUID) or set-group-ID (SGID) bits on files or directories will be denied.|
@@ -75,6 +75,8 @@ Since you should never apply any configuration that you do not know the workings
 |`NoNewPrivileges=yes` | Ensures that the service process and all its children can never gain new privileges through execve().|
 |`RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` | Only allow certain type of address families to communicate with a socket, i.e we disable the possibility run "exotic" protocols.|
 |`LockPersonality=yes` | Prevents the change of the personality settings for the process. The change of personality can enable you, for instance, to emulate 32bit in a 64bit environment i.e. you can run legacy software which opens up an array of vulnerabilities. |
+|`ProtectControlGroups`| To be added. |
+|`RestrictNamespaces`| To be added. |
 
 
 ***
