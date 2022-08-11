@@ -96,7 +96,7 @@ sudo apt -y install ufw
 2. The firewall should not be active after installation, but just to make sure we do not lock our self out from the server run 
 
 ```
-ufw disable && ufw status
+sudo ufw disable && sudo ufw status
 ```
 
 3. Set the firewall to default deny with,
