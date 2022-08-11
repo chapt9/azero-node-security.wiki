@@ -114,7 +114,7 @@ sudo ufw default deny incoming
 | `ufw allow proto tcp from 123.123.123.123 port 22` | Allow SSH which communicates over TCP from a specific IP. You can also allow SSH from any IP, however, it's a standard practice to use so called "jump servers". |
 | `ufw allow 30333/tcp` | Allow incoming TCP connections to aleph-node p2p port 30333.|
 | `ufw allow out 30333/tcp` | Allow outgoing TCP connections from aleph-node p2p port 30333.|
-| `ufw limit ssh comment 'Rate limit for SSH server` | We set a rate limit on the number of connections/time-period the SSH will allow.|
+| `ufw limit ssh comment 'Rate limit for SSH server'` | We set a rate limit on the number of connections/time-period the SSH will allow.|
 | `ufw allow out 53/udp` | Allow communication with DNS servers. Communicates over UDP except zone transfers and DNSSEC which uses TCP.|
 | `ufw allow out 80/tcp` | Allow outgoing TCP connections for HTTP. This is mainly for fetching security updates via packet manager.|
 | `ufw allow out 443/tcp` | Allow outgoing TCP connections for HTTPS. This is mainly used for fetching security updates via packet manager and GIT.|
