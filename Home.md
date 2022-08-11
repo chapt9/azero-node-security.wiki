@@ -12,13 +12,13 @@ In this guide we will set some basic kernel tunables, configure systemd security
 
 Systemd provides a significant number of security features that can be used to isolate services and applications from each other as well as from the underlying operating system. In many cases, systemd provides easy access to the same mechanisms provided by the Linux kernel that are also used to create isolation for Linux containers. Having the ability to provide container-style isolation for traditional applications and services is powerful because it’s now easy to improve the security and isolation of workloads without the operational impact that containers require. We will cover what each parameter does and how to active those for the Aleph Node Service unit.
 
-During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your own responsibility. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or otherwise, not that we are or that it would happen. We can only limit the impact on the system in such a scenario, not prevent it completely.
+During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or otherwise, not that we are or that it would happen. We can only limit the impact on the system in such a scenario, not prevent it completely.
 
 1. Create you systemd unit file by using your favorite editor or using cat/echo,
 
         vim /etc/systemd/system/aleph-node-service
 
-2. Adjust the systemd settings to be used for the aleph-node process, you need to replace the location for your aleph-node startup script and the user which will run the process. Observe, a general practice is to not run any services as root unless you have to, this is because the process does not need to gain any further privileges, you already have root which means you control the server. 
+2. Adjust the systemd settings to be used for the aleph-node process, you need to replace the location for your aleph-node startup script and the user which will run the process. Observe, a general practice is to **not** run any services as root unless you have to, this is because the process does not need to gain any further privileges, you already have root which means you control the server. 
     
 ```
     [Unit]
@@ -59,31 +59,19 @@ During the testnet phase i have experimented with different types of process lim
 ```
 
 
-Since you should never apply any configuration that you do not know the workings of, i will explain the most important configuration lines below. 
+Since you should never apply any configuration that you do not know the workings of, i will explain the most important configuration lines below.
 
-`RestrictRealtime=true` - Prevents the service from enabling realtime scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack).
-
-`ProtectKernelTunables=true` - Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit.
-
-`ProtectKernelLogs=true` - Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`. 
-
-`ProtectKernelModules=true`- Prohibit the service to load Kernel Modules (LKM). This is a mechanism that allows the kernel to load/download additional code to the memory could in worst case be utilized for root-kits.
-
-`PrivateUsers=true` - Securely detach the user and group databases used by the unit from the rest of the system and thus to create an effective sandbox environment.
-
-`PrivateDevices=yes` - The process will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes.
-
-`MemoryLimit=54G` - This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. Adjust this setting to your self, this depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes.
-
-`RestrictSUIDSGID=yes` - Any attempts to set the set-user-ID (SUID) or set-group-ID (SGID) bits on files or directories will be denied.
-
-`PrivateTmp=yes` - If used /tmp runs in it's own dedicated space. This prohibits the process from reading sensivite tmp data of other processes.
-
-`NoNewPrivileges=yes` - Ensures that the service process and all its children can never gain new privileges through execve().
-
-`RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` - Only allow certain type of address families to communicate with a socket, i.e we disable the possibility run "exotic" protocols.
-
-`LockPersonality=yes` - Prevents the change of the personality settings for the process. The change of personality can enable you, for instance, to emulate 32bit in a 64bit environment i.e. you can run legacy software which opens up an array of vulnerabilities.
-
-
-
+|**Unit option**| **Description**|
+|-----------|------------|
+| `RestrictRealtime=true` | _Prevents the service from enabling realtime scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack)._|
+|`ProtectKernelTunables=true` | _Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit._|
+|`ProtectKernelLogs=true` | _Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`._|
+|`ProtectKernelModules=true` | _Prohibit the service to load Kernel Modules (LKM). This is a mechanism that allows the kernel to load/download additional code to the memory could in worst case be utilized for root-kits._|
+|`PrivateUsers=true` | S_ecurely detach the user and group databases used by the unit from the rest of the system and thus to create an effective sandbox environment._|
+|`PrivateDevices=yes` | _The process will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes._|
+|`MemoryLimit=54G` | _This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. Adjust this setting to your self, this depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes._|
+|`RestrictSUIDSGID=yes` | _Any attempts to set the set-user-ID (SUID) or set-group-ID (SGID) bits on files or directories will be denied._|
+|`PrivateTmp=yes` | _If used /tmp runs in it's own dedicated space. This prohibits the process from reading sensivite tmp data of other processes._|
+|`NoNewPrivileges=yes` | _Ensures that the service process and all its children can never gain new privileges through execve()._|
+|`RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` | _Only allow certain type of address families to communicate with a socket, i.e we disable the possibility run "exotic" protocols._|
+|`LockPersonality=yes` | Prevents the change of the personality settings for the process. The change of personality can enable you, for instance, to emulate 32bit in a 64bit environment i.e. you can run legacy software which opens up an array of vulnerabilities. |
