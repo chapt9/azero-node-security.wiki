@@ -18,7 +18,7 @@ During the testnet phase i have experimented with different types of process lim
 
         vim /etc/systemd/system/aleph-node-service
 
-2. Adjust the systemd settings to be used for the aleph-node process, you need to replace the location for your aleph-node startup script and the user for which will run the process. Observe, a general practice is to not run any services as root unless you have to.
+2. Adjust the systemd settings to be used for the aleph-node process, you need to replace the location for your aleph-node startup script and the user which will run the process. Observe, a general practice is to not run any services as root unless you have to, this is because the process does not need to gain any further privileges, you already have root which means you control the server. 
     
 ```
     [Unit]
