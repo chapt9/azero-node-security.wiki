@@ -75,3 +75,24 @@ Since you should never apply any configuration that you do not know the workings
 |`NoNewPrivileges=yes` | _Ensures that the service process and all its children can never gain new privileges through execve()._|
 |`RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET` | _Only allow certain type of address families to communicate with a socket, i.e we disable the possibility run "exotic" protocols._|
 |`LockPersonality=yes` | Prevents the change of the personality settings for the process. The change of personality can enable you, for instance, to emulate 32bit in a 64bit environment i.e. you can run legacy software which opens up an array of vulnerabilities. |
+
+
+***
+
+## Packet Filtering
+
+With the help of IP-Tables we will create firewall which allows only a limited amount of services with a **default deny policy**. It is important to understand that both incoming and outgoing packets will be dropped by default, hence you need to allow the specific services you use. A default deny policy is generally more secure than a default accept policy since you need to have full knowledge of what services to accept, both from and to the server.
+
+For the sake of simplicity we will utilize the UFW application. UFW creates a decent initial rule set and allows to create rules in an intuitive manner.
+
+1. Install the package with `sudo apt -y install ufw`
+2. The firewall should not be active after installation, but just to make sure we do not lock our self out from the server run `ufw disable`.
+3. Set the firewall to default deny with,
+
+```
+sudo ufw default deny forward
+sudo ufw default deny outgoing
+sudo ufw default deny incoming
+```
+
+The firewall will only accept the aleph-node incoming p2p port 30333 as well as SSH from a specific IP.
