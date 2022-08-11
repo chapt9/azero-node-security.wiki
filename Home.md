@@ -69,7 +69,7 @@ Since you should never apply any configuration that you do not know the workings
 |`ProtectKernelModules=true` | _Prohibit the service to load Kernel Modules (LKM). This is a mechanism that prohibits the system to load/download additional code to the memory could in worst case be utilized for root-kits._|
 |`PrivateUsers=true` | Securely detach the user and group databases used by the unit from the rest of the system and thus to create an effective sandbox environment._|
 |`PrivateDevices=yes` | _The process will run in a private file system namespace where /dev is replaced by a minimal version that only includes certain device nodes._|
-|`MemoryLimit=54G` | _This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. Adjust this setting to your self, this depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes._|
+|`MemoryLimit=54G` | _This limits the service to exhaust all available memory, for example, in a DoS attack on aleph-node. This depends on your RAM size and what other processes you have running. In this example the RAM size is 64 Gigabytes which leaves 10 Gigabytes to other processes._|
 |`RestrictSUIDSGID=yes` | _Any attempts to set the set-user-ID (SUID) or set-group-ID (SGID) bits on files or directories will be denied._|
 |`PrivateTmp=yes` | _If used /tmp runs in it's own dedicated space. This prohibits the process from reading sensivite tmp data of other processes._|
 |`NoNewPrivileges=yes` | _Ensures that the service process and all its children can never gain new privileges through execve()._|
