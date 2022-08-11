@@ -83,7 +83,7 @@ Since you should never apply any configuration that you do not know the workings
 
 With the help of IP-Tables we will create firewall which allows only a limited amount of services with a **default deny policy**. It is important to understand that both incoming and outgoing packets will be dropped by default, hence you need to allow the specific services you use. A default deny policy is generally more secure than a default accept policy since you need to have full knowledge of what services to accept, both from and to the server.
 
-For the sake of simplicity we will utilize the UFW application. UFW creates a decent initial rule set and allows to create rules in an intuitive manner.
+For the sake of simplicity we will utilize the UFW application which acts as a front-end to IP-Tables. UFW creates a decent initial rule set and allows to create rules in an intuitive manner.
 
 1. Install the package with 
 
