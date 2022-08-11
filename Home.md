@@ -108,7 +108,9 @@ sudo ufw default deny incoming
 | `ufw allow out 443/tcp` | Allow outgoing TCP connections for HTTPS. This is mainly used for fetching security updates via packet manager and GIT.|
 | `ufw allow out 123/udp`| Allow outgoing UDP connections for NTP/Time synchronization.|
 
-A complete easy-to-copy rule-set would then be (note: replace 123.123.123.123 with your own IP from where you will use SSH. Use the IPv4 address from [https://whatismyipaddress.com/](https://whatismyipaddress.com/) if you want to SSH from the location you are situated currently.),
+A complete easy-to-copy rule-set would then be,
+
+**Replace 123.123.123.123 with your own IP from where you will use SSH. Use the IPv4 address from [https://whatismyipaddress.com/](https://whatismyipaddress.com/) if you want to SSH from the location you are situated currently.**
 
 ```
 sudo ufw allow proto tcp from 123.123.123.123 port 22
