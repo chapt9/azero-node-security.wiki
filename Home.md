@@ -157,7 +157,7 @@ net.ipv6.conf.default.disable_ipv6 = 1
 net.ipv6.conf.lo.disable_ipv6 = 1
 ```
 
-If not, you can enable on runtime by executing
+If not, you can make the rules persistent by executing,
 
 ```
 sudo cp /etc/sysctl.conf /etc/sysctl.conf.backup && cat <<EOF |sudo tee /etc/sysctl.conf net.ipv4.conf.default.rp_filter=1
@@ -171,7 +171,7 @@ net.ipv6.conf.lo.disable_ipv6 = 1
 EOF
 
 ```
-Now the sysctl settings are persistent. To activate them on runtime (without a reboot) run,
+To activate them on runtime (without a reboot) run,
 
 `sudo sysctl --system`
 
