@@ -136,7 +136,7 @@ sudo ufw allow out 123/udp
 ```
 
 ***
-Kernel Tuning
+## Kernel Tuning
 
 The Linux kernel offers security features which is not enabled per default. Further more, there are functionality that we want to turn off completely on an Aleph Zero validator. This is a pretty straight forward process and there is not much to configure.
 
