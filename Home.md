@@ -134,3 +134,44 @@ sudo ufw allow out 80/tcp
 sudo ufw allow out 443/tcp
 sudo ufw allow out 123/udp
 ```
+
+***
+Kernel Tuning
+
+The Linux kernel offers security features which is not enabled per default. Further more, there are functionality that we want to turn off completely on an Aleph Zero validator. This is a pretty straight forward process and there is not much to configure.
+
+sysctl can enable some of the settings at runtime, i.e. you do not need to reboot the server. However, you need to make the rules persistent so that they are enabled on boot. This is my configuration,
+
+`grep -Ev '(#|^$)' /etc/sysctl.conf`
+
+Which should result in,
+
+```
+net.ipv4.conf.default.rp_filter=1
+net.ipv4.conf.all.rp_filter=1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.log_martians = 1
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+```
+
+If not, you can enable on runtime by executing
+
+```
+sudo cp /etc/sysctl.conf /etc/sysctl.conf.backup && cat <<EOF |sudo tee /etc/sysctl.conf net.ipv4.conf.default.rp_filter=1
+net.ipv4.conf.all.rp_filter=1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.log_martians = 1
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+EOF
+
+```
+Now the sysctl settings are persistent. To activate them on runtime with a reboot run,
+
+`sudo sysctl --system`
+
