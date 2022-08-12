@@ -171,7 +171,7 @@ net.ipv6.conf.lo.disable_ipv6 = 1
 EOF
 
 ```
-Now the sysctl settings are persistent. To activate them on runtime with a reboot run,
+Now the sysctl settings are persistent. To activate them on runtime (without a reboot) run,
 
 `sudo sysctl --system`
 
