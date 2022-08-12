@@ -4,7 +4,9 @@ Disclaimer, this guide is a community version and is not endorsed by the Aleph Z
 
 ***
 
-In this guide we will set some basic kernel tunables, configure systemd security parameters and a basic default drop firewall. The current setup is tested on Ubuntu 20.04.4 LTS, you can check your own release of Ubuntu by issuing the shell command,
+In this guide we will set some basic kernel tunables, configure systemd security parameters and a basic default drop firewall. During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or the server in general, not we face an known issues or that it would happen. We want to limit the impact on the system and the validator in such a scenario, we can not prevent it completely.
+
+ The current setup is tested on Ubuntu 20.04.4 LTS, you can check your own release of Ubuntu by issuing the shell command,
 
     lsb_release -a
 
@@ -12,7 +14,6 @@ In this guide we will set some basic kernel tunables, configure systemd security
 
 Systemd provides a significant number of security features that can be used to isolate services and applications from each other as well as from the underlying operating system. In many cases, systemd provides easy access to the same mechanisms provided by the Linux kernel that are also used to create isolation for Linux containers. Having the ability to provide container-style isolation for traditional applications and services is powerful because it’s now easy to improve the security and isolation of workloads without the operational impact that containers require. We will cover what each parameter does and how to active those for the Aleph Node Service unit.
 
-During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or otherwise, not that we are or that it would happen. We can only limit the impact on the system in such a scenario, not prevent it completely.
 
 1. Create you systemd unit file by using your favorite editor or using cat/echo,
 
@@ -134,6 +135,12 @@ sudo ufw allow out 80/tcp
 sudo ufw allow out 443/tcp
 sudo ufw allow out 123/udp
 ```
+
+Check that the rules has been applied with,
+
+`sudo ufw status numbered`
+
+You should these rules, and only these. The cavecat here is that we do not allow outgoing ICMP. ICMP echo-request can be useful for debugging your connection. In the case you want to be able to do traceroute -I $host or ping $host i suggest you to add a temporary rule. This is generally a good idea since we want to prohibit malicious use of the server in case of a breach.
 
 ***
 ## Kernel Tuning
