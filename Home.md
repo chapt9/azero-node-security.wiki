@@ -4,7 +4,7 @@ Disclaimer, this guide is a community version and is not endorsed by the Aleph Z
 
 ***
 
-In this guide we will set some basic kernel tunables, configure systemd security parameters and a basic default drop firewall. During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or the server in general, not we face an known issues or that it would happen. We want to limit the impact on the system and the validator in such a scenario, we can not prevent it completely.
+In this guide we will set some basic kernel tunables, configure systemd security parameters and a basic default drop firewall. During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or the server in general, not that we currently face a known issues or that it would happen. We want to limit the impact on the system and the validator in such a scenario, we can not prevent it completely.
 
  The current setup is tested on Ubuntu 20.04.4 LTS, you can check your own release of Ubuntu by issuing the shell command,
 
