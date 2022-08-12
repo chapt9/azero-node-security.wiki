@@ -147,28 +147,9 @@ You should these rules, and only these. The cavecat here is that we do not allow
 
 The Linux kernel offers security features which is not enabled per default. Further more, there are functionality that we want to turn off completely on an Aleph Zero validator. This is a pretty straight forward process and there is not much to configure.
 
-sysctl can enable some of the settings at runtime, i.e. you do not need to reboot the server. However, you need to make the rules persistent so that they are enabled on boot. This is my configuration,
+sysctl can enable some of the settings at runtime, i.e. you do not need to reboot the server. However, you need to make the rules persistent so that they are enabled on boot. This command creates a backup of the old configuration and create a new one,
 
-`grep -Ev '(#|^$)' /etc/sysctl.conf`
-
-Which should result in,
-
-```
-net.ipv4.conf.all.rp_filter=1
-net.ipv4.conf.all.accept_source_route = 0
-net.ipv4.conf.all.log_martians = 1
-net.ipv6.conf.all.disable_ipv6 = 1
-net.ipv6.conf.default.disable_ipv6 = 1
-net.ipv6.conf.lo.disable_ipv6 = 1
-net.ipv4.tcp_syncookies = 1
-net.ipv4.tcp_synack_retries = 5
-net.ipv4.icmp_ignore_bogus_error_responses = 1
-net.ipv4.conf.all.accept_source_route = 0
-net.ipv4.conf.all.send_redirects = 0
-net.ipv4.conf.default.send_redirects = 0
-```
-
-If not, you can make the rules persistent by executing,
+Note: **As you see we disable IPv6**. It does so happen that UFW by default adds IPv6 rules if you do not explicit specify IPv4. However, it is considered beast pratice to disable IPv6 if you are not using the protocol. The idea behind this is that the weakest link is "user error" i.e. some may forget to reflect their IPv4 firewall rules for IPv6 since a service might listen on both IPv4 and IPv6. There is a minimal chance that your ISP only offers IPv6, **you need to check this before applying the configuration below**.
 
 ```
 sudo cp /etc/sysctl.conf /etc/sysctl.conf.backup && cat <<EOF |sudo tee /etc/sysctl.conf 
