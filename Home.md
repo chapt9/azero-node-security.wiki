@@ -160,7 +160,6 @@ net.ipv4.conf.all.accept_source_route = 0
 net.ipv4.conf.all.send_redirects = 0
 net.ipv4.conf.default.send_redirects = 0
 ```
-```
 
 If not, you can make the rules persistent by executing,
 
@@ -168,7 +167,6 @@ If not, you can make the rules persistent by executing,
 sudo cp /etc/sysctl.conf /etc/sysctl.conf.backup && cat <<EOF |sudo tee /etc/sysctl.conf 
 net.ipv4.conf.default.rp_filter=1
 net.ipv4.conf.all.rp_filter=1
-net.ipv4.conf.all.accept_source_route = 0
 net.ipv4.conf.all.log_martians = 1
 net.ipv6.conf.all.disable_ipv6 = 1
 net.ipv6.conf.default.disable_ipv6 = 1
