@@ -4,7 +4,7 @@ Disclaimer, this guide is a community version and is not endorsed by the Aleph Z
 
 ***
 
-In this guide we will set some basic kernel tunables, configure systemd security parameters and a basic default drop firewall. During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or the server in general, not that we currently face a known issues or that it would happen. We want to limit the impact on the system and the validator in such a scenario, we can not prevent it completely.
+In this guide we will set some basic kernel tunables, configure systemd security parameters, basic default drop firewall and remote access security (SSH). During the testnet phase i have experimented with different types of process limitations, this is what i found to be a good initial setup without breaking things. This guide will only act as a guideline, how you implement these settings is under your **own responsibility**. As a side note, this configuration assumes we are in a state where the Aleph Zero node software is exploitable or the server in general, not that we currently face a known issues or that it would happen. We want to limit the impact on the system and the validator in such a scenario, we can not prevent it completely.
 
  The current setup is tested on Ubuntu 20.04.4 LTS, you can check your own release of Ubuntu by issuing the shell command,
 
@@ -64,7 +64,7 @@ Since you should never apply any configuration that you do not know the workings
 
 |**Unit option**| **Description**|
 |-----------|------------|
-| `RestrictRealtime=yes` | Prevents the service from enabling realtime scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack).|
+| `RestrictRealtime=yes` | Prevents the service from enabling real-time scheduling policies which could be used to fully exhaust the system CPU (Denial-of-Service Attack).|
 |`ProtectKernelTunables=yes` | Kernel variables accessible through /proc/sys, /sys, /proc/sysrq-trigger, /proc/latency_stats, /proc/acpi, /proc/timer_stats, /proc/fs and /proc/irq will be made read-only to all processes of the unit.|
 |`ProtectKernelLogs=yes` | Service cannot read from or write to the kernel log ring buffer, we want to deny the possibility for the aleph-node process to extract information, overwrite or tamper with kernel logs. Kernel logs are used for debugging and store information about the system it self. See `dmesg`.|
 |`ProtectKernelModules=yes` | Prohibit the service to load Kernel Modules (LKM). This is a mechanism that prohibits the system to load/download additional code to the memory could in worst case be utilized for root-kits.|
@@ -140,7 +140,7 @@ Check that the rules has been applied with,
 
 `sudo ufw status numbered`
 
-You should these rules, and only these. The cavecat here is that we do not allow outgoing ICMP. ICMP echo-request can be useful for debugging your connection. In the case you want to be able to do traceroute -I $host or ping $host i suggest you to add a temporary rule. This is generally a good idea since we want to prohibit malicious use of the server in case of a breach.
+The issue here is that we do not allow outgoing ICMP. ICMP echo-request can be useful for debugging your connection. In the case you want to be able to do traceroute -I $host or ping $host i suggest you to add a temporary rule. This is generally a good idea since we want to prohibit malicious use of the server in case of a breach.
 
 ***
 ## Kernel Tuning
@@ -149,7 +149,7 @@ The Linux kernel offers security features which is not enabled per default. Furt
 
 sysctl can enable some of the settings at runtime, i.e. you do not need to reboot the server. However, you need to make the rules persistent so that they are enabled on boot. This command creates a backup of the old configuration and create a new one,
 
-Note: **As you see we disable IPv6**. It does so happen that UFW by default adds IPv6 rules if you do not explicit specify IPv4. However, it is considered beast pratice to disable IPv6 if you are not using the protocol. The idea behind this is that the weakest link is "user error" i.e. some may forget to reflect their IPv4 firewall rules for IPv6 since a service might listen on both IPv4 and IPv6. There is a minimal chance that your ISP only offers IPv6, **you need to check this before applying the configuration below**.
+Note: **As you see we disable IPv6**. It does so happen that UFW by default adds IPv6 rules if you do not explicit specify IPv4. However, it is considered best practice to disable IPv6 if you are not using the protocol. The idea behind this is that the weakest link is "user error" i.e. some may forget to reflect their IPv4 firewall rules for IPv6 since a service might listen on both IPv4 and IPv6. There is a minimal chance that your ISP only offers IPv6, **you need to check this before applying the configuration below**.
 
 ```
 sudo cp /etc/sysctl.conf /etc/sysctl.conf.backup && cat <<EOF |sudo tee /etc/sysctl.conf 
