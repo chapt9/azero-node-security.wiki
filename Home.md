@@ -172,3 +172,9 @@ To activate them on runtime (without a reboot) run,
 
 `sudo sysctl --system`
 
+
+***
+
+## Remote access - SSH
+
+to be fixed
