@@ -178,8 +178,9 @@ comment: to be explained further.
 
 ## Remote access - SSH
 
-There exists a couple of different mechanisms that allows authentication against an SSH-server, password and the use of public-keys. Public-keys is usually considered to be the safer approach, partly because you do not have to transmit the private key, hence almost impossible to perform a MITM-attack or the possibility of a backdoored SSH-server where the attaacker logs passwords or a simple brute-force attack (almost impossible to brute force a 128 bit key with random characters)
-.
+There exists a couple of different mechanisms that allows authentication against an SSH-server, password and the use of public-keys. Public-keys is usually considered to be the safer approach, partly because you do not have to transmit the private key, hence protects against a MITM-attack or the possibility of a backdoored SSH-server where the attaacker logs passwords or a simple brute-force attack (almost impossible to brute force a 128 bit key with random characters).
+
+
 The the procedure is quite simple,
 
 1. Check that you don't have any private keys stored locally that may be overwritten, `ls -l .ssh/`, if the directory is missing or is empty we can proceed to the next step. Note, **the following commands should not be run on the server**, rather on a secure host since we will generate the private key in the next step.
