@@ -178,4 +178,16 @@ comment: to be explained further.
 
 ## Remote access - SSH
 
-comment: to be fixed
+There exists a couple of different mechanisms that allows authentication against an SSH-server, password and the use of public-keys. Public-keys is usually considered to be the safer approach, partly because you do not have to transmit the private key, hence almost impossible to perform a MITM-attack or the possibility of a backdoored SSH-server where the attaacker logs passwords or a simple brute-force attack (almost impossible to brute force a 128 bit key with random characters)
+.
+The the procedure is quite simple,
+
+1. Check that you don't have any private keys stored locally that may be overwritten, `ls -l .ssh/`, if the directory is missing or is empty we can proceed to the next step. Note, **the following commands should not be run on the server**, rather on a secure host since we will generate the private key in the next step.
+
+2. `ssh-keygen -t ed25519 -C "test@mail.com"`
+
+When prompted where to save the keys (public and private) you can use the default path. Use a password to protect the private key. You should now have two keys where *.pub is the public. The public key is safe to transfer anywhere and this is the one we will copy to the server where we want remote access.
+
+3. To copy the public key, run `ssh-copy-id remote-username@remote-ip`. The first time you will be prompted for the password of the remote user.
+
+4. Try to run ssh against the server, if you can successfully login we can disable password authentication on the SSH-server, `sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config && sudo systemctl reload sshd.service`.
