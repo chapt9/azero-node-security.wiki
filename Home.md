@@ -140,6 +140,10 @@ Check that the rules has been applied with,
 
 `sudo ufw status numbered`
 
+And finally apply the rule set,
+
+`sudo ufw enable`
+
 The issue here is that we do not allow outgoing ICMP. ICMP echo-request can be useful for debugging your connection. In the case you want to be able to do traceroute -I $host or ping $host i suggest you to add a temporary rule. This is generally a good idea since we want to prohibit malicious use of the server in case of a breach.
 
 ***
