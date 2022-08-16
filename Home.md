@@ -191,4 +191,4 @@ When prompted where to save the keys (public and private) you can use the defaul
 
 3. To copy the public key, run `ssh-copy-id remote-username@remote-ip`. The first time you will be prompted for the password of the remote user.
 
-4. Try to run ssh against the server, if you can successfully login we can disable password authentication on the SSH-server, `sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config && sudo systemctl reload sshd.service`.
+4. Try to run ssh against the server, if you can successfully login without password authentication, we can disable password authentication on the SSH-server, `sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config && sudo systemctl reload sshd.service`.
