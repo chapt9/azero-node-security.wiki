@@ -19,7 +19,7 @@ Systemd provides a significant number of security features that can be used to i
 
         vim /etc/systemd/system/aleph-node-service
 
-2. Adjust the systemd settings to be used for the aleph-node process, you need to replace the location for your aleph-node startup script and the user which will run the process. Observe, a general practice is to **not** run any services as root unless you have to, this is because the process does not need to gain any further privileges, you already have root which means you control the server. 
+2. Adjust the systemd settings to be used for the aleph-node process, you need to **replace the location for your aleph-node startup script** and the user which will run the process. Observe, a general practice is to **not** run any services as root unless you have to, this is because the process does not need to gain any further privileges, you already have root which means you control the server. 
     
 ```
     [Unit]
@@ -58,6 +58,12 @@ Systemd provides a significant number of security features that can be used to i
     WantedBy=multi-user.target
 
 ```
+
+3. Issue the command `sudo systemctl daemon-reload && sudo systemctl status aleph-node-service` for the system to index your new service and check it's status.
+
+4. Enable to service to run on boot `sudo systemctl enable aleph-node-service`.
+
+5. Start aleph-node `sudo systemctl start aleph-node-service`.
 
 
 Since you should never apply any configuration that you do not know the workings of, i will explain the most important configuration lines below.
