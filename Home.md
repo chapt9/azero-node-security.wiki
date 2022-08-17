@@ -199,6 +199,6 @@ The the procedure is quite simple,
 
 When prompted where to save the keys (public and private) you can use the default path. Use a password to protect the private key. You should now have two keys where *.pub is the public. The public key is safe to transfer anywhere and this is the one we will copy to the server where we want remote access.
 
-3. To copy the public key, run `ssh-copy-id remote-username@remote-ip`. The first time you will be prompted for the password of the remote user.
+3. To copy the public key, run `ssh-copy-id remote-username@remote-ip`. The first time you will be prompted for the password of the remote user, after this you will be prompted every time you will decrypt the private key. This is since it's stored encrypted on your secure host. You can however cache the password locally, but this is not something that is recommended.
 
 4. Try to run SSH against the server, if you can successfully login without password authentication, we can disable password authentication on the SSH-server. Edit your /etc/ssh/sshd_config manually with your favorite editor or run `sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config`. If you choose the last method, check that PasswordAuthentication is set to NO `sudo grep PasswordAuthentication /etc/ssh/sshd_config`. For the changes to take effect, run `sudo systemctl reload sshd.service`.
