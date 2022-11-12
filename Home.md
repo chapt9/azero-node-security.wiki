@@ -15,7 +15,7 @@ In this guide we will set some basic kernel tunables, configure systemd security
 Systemd provides a significant number of security features that can be used to isolate services and applications from each other as well as from the underlying operating system. In many cases, systemd provides easy access to the same mechanisms provided by the Linux kernel that are also used to create isolation for Linux containers. Having the ability to provide container-style isolation for traditional applications and services is powerful because it’s now easy to improve the security and isolation of workloads without the operational impact that containers require. We will cover what each parameter does and how to active those for the Aleph Node Service unit.
 
 
-1. Create you systemd unit file by using your favorite editor or using cat/echo,
+1. Create your systemd unit file by using your favorite editor or using cat/echo,
 
         vim /etc/systemd/system/aleph-node-service
 
