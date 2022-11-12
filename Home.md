@@ -134,7 +134,9 @@ A complete easy-to-copy rule-set would then be,
 ```
 sudo ufw allow proto tcp from 123.123.123.123 port 22
 sudo ufw allow 30333/tcp
+sudo ufw allow 30343/tcp
 sudo ufw allow out 30333/tcp
+sudo ufw allow out 30343/tcp
 sudo ufw limit ssh comment 'Rate limit for SSH server'
 sudo ufw allow out 53/udp
 sudo ufw allow out 80/tcp
